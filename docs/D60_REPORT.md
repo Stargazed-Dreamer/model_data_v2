@@ -66,7 +66,8 @@
 
 - 批次台账：`b354w1` 已登记（356 → 357），`submitted_files` 5 个。
 - 本轮新增 / 修改：`model_data_v2.jsonl`、`docs/batch_claim_ledger.jsonl`、`scripts/d60_s2_build.py`、`CHANGELOG.md`、`docs/D60_REPORT.md`、5 个 `incoming/models/b354w1__*.jsonl`。
-- commit / push 见本轮 git 操作。
+- commit：`873cd85` 已创建（10 files / +384）。
+- ⚠ **push 未完成**：本机 DNS 无法解析 `github.com`（系统 DNS / 223.5.5.5 / 8.8.8.8 均超时；`git push` 报 `Could not resolve host`）。`main` 当前领先 `origin/main`，待网络恢复后重推。
 
 ## 八、遗留与待复核
 
