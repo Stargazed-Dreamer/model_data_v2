@@ -16,6 +16,30 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D60] - 2026-11-14
+
+**增量更新：S0 双轨扫描 + S1 拍板 + S2 采 5 条**：主库 **1043 → 1048（+5）**；门禁 **ERROR 0 / WARN 0**、`r1=r2=0`；无新增硬错。详见 `docs/D60_REPORT.md`。
+
+### Added
+
+- **P0 2 条**：Qwen4-Max Preview（11-11，1M ctx / 393,216 max output / 文本+图片+视频，仅 Token Plan、预览期到 11-25，无按量价六键 null）；Gemini 4 Hydrogen（11-12，1M 输入/输出、$1.50/$7.50、AA 51/54、Terminal-Bench 4.1 57.0%，官方定位为 Carbon/Argon 的快速执行档而非 Argon 后继）。
+- **P1 3 条**：Ling 3.2 Flash（11-06，560B/25B MoE、1M、原生图/文/视频，API 已上线但权重未放出 ⇒ `open_weights=false`，定价 $0.30/$0.90 为 T1 转述）；Inkling 2 Small（11-05，594B/17B MoE、text+image、1M 训练上下文，HF `thinkingmachines/Inkling-2-Small` 已上线 Apache-2.0 ⇒ `open_weights=true`，Tinker $0.30/$1.00、cached $0.03）；ERNIE 5.5 Flash Preview（11-11，280B/14B MoE、1M、>200 tok/s，API 上千帆，权重 11-25 前 Apache-2.0 ⇒ 当前 `open_weights=false`；与 D59 Base 分列）。
+- **批次** `b354w1` 已登记（`docs/batch_claim_ledger.jsonl` 356 → 357），`submitted_files` 5 个。
+- **附带报告** `temp/d60/open_model_top5_20261114.md`：AA 2026-10-30 快照、362 条开源权重口径下，综合前五 GLM-5.3 (max) / Kimi K3 (max) / GLM-5.3-Flash / Qwen3.8 2.4T A95B / Qwen3.8-Flash-Next；编程前五 GLM-5.3 (max) / GLM-5.3-Flash / Kimi K3 (max) / Qwen3.8-Flash-Next / Qwen3.8 2.4T A95B。
+
+### Changed
+
+- `model_data_v2.jsonl` +5；`docs/batch_claim_ledger.jsonl` +1；新增 `scripts/d60_s2_build.py`、`docs/D60_REPORT.md`、5 个 `incoming/models/b354w1__*.jsonl`。
+
+### 口径与验收
+
+- **5/5 单文件门禁 ERROR 0/WARN 0**；全库 **1048 / 0 / 0**；`qa_outliers` `r1=0 / r2=0`，硬错 `o1=10 / c4=2` 与 D59 基线一致，无新增硬错。
+- **ERNIE CNY 价不折 USD**：官方分时价高峰 2/0.2/8、空闲 1/0.1/4 元每百万 token（11-30 前 5 折）仅写 `pricing.notes`，六价键与 currency 全 null——库内 `currency` 必须 USD，本轮无汇率依据，不擅自折算。
+- **Ling 3.2 定价 T1**：官方价目表只列 3.1（¥2/¥6），3.2 上线前两周免费、后价未上表；$0.30/$0.90 来自媒体转述官方发布，`confidence=T1`。
+- **Inkling 上下文口径**：model card/新闻页称 1M，Tinker 当前仅 64K/256K 服务档；标称记 1,048,576，服务上限在 `architecture.notes` / `pricing.notes` 留痕。
+- **Qwen4 benchmarks 留空**：官方产品页只给规格、未公布跑分，S2 不编造。
+- **P2 未采**：SWE-2 Flash / GPT-6 Cyber / KT Mi:dm K 3.0 Pro 留待下轮；Qwen4-Plus 官宣未开放，继续观察。
+
 ## [D59] - 2026-11-11
 
 **增量更新：S0 双轨扫描 + S1 拍板 + S2 补采 15 条**（Qoder 会话 `29afb6cb` 06:32 报错 145 断在 S2 准备阶段，WorkBuddy 按 `qoder-takeover` 导包接手补跑 S2→S5）：主库 **1028 → 1043（+15）**；丙类 4 条字段更新已落库；门禁 **ERROR 0 / WARN 0**、`r1=r2=0`。详见 `docs/D59_REPORT.md`。

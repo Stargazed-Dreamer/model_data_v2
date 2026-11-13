@@ -1,0 +1,78 @@
+# D60 报告（2026-11-14）
+
+## 一、概览
+
+- 主库：**1043 → 1048（+5）**，批次 `b354w1`。
+- 门禁：**ERROR 0 / WARN 0**（全库 1048 条）。
+- 体检：`r1=0 / r2=0`；硬错 `o1=10`、`c4=2`，与 D59 基线一致，无新增硬错。
+- 采集范围：用户拍板 **P0+P1 五条**。
+- 附带交付：`temp/d60/open_model_top5_20261114.md`（开源模型综合 / 编程前五查询报告）。
+
+## 二、S0 发现
+
+- **S0-a 差集**：OpenRouter 11-11 快照 469 → 11-14 快照 471，新增 10 条；剔除路由 / 服务档 / 免费档 / 已排除项后余 8 条候选。
+- **S0-b 榜单全量反推（必做）**：`d39_fetch_arena_leaderboard.py` 抓到的 Arena 快照仍为 **2026-11-08**，与 D59 同一份，Arena 侧未更新；`arena_gap_reverse.py` 得 `real_gap 50 / naming_diff 130`（D59 为 52/129，少 2 条因 D59 新增 15 条已匹配）。**本轮 S0-b 无新增候选**。
+- 榜单侧照出两条旧漏：`Inkling 2 Small`（rank 151，D59 只把 `:free` 档当服务档剔除，整条模型漏采）、`Qwen4-Plus`（rank 266，但 9-22 云栖官宣、截至 10-22 未开放，只能观察）。
+
+## 三、S1 候选复核
+
+`candidate_diff.py` 工具判定：NEW 2 / CHECK_VARIANT 4 / EXISTS 2；人工逐条复核后结论如下。
+
+| # | 候选 | 厂商 | 发布日 | 工具判定 | 人工判定 | 优先级 |
+|---|---|---|---|---|---|---|
+| 1 | Qwen4-Max Preview | Alibaba | 2026-11-11 | NEW | 立独立行（预览版） | P0 |
+| 2 | Gemini 4 Hydrogen | Google | 2026-11-12 | CHECK_VARIANT | 立独立行（同代并列档） | P0 |
+| 3 | Ling 3.2 Flash | InclusionAI | 2026-11-06 | CHECK_VARIANT | 立独立行（3.2 新版本） | P1 |
+| 4 | Inkling 2 Small | Thinking Machines | 2026-11-05 | CHECK_VARIANT | 立独立行（第二代 594B/17B） | P1 |
+| 5 | ERNIE 5.5 Flash Preview | Baidu | 2026-11-11 | EXISTS（按名误判） | 立独立行（Base=预训练，Preview=后训练） | P1 |
+| 6 | SWE-2 Flash | Cognition | 2026-11-04 | EXISTS（按名误判） | 同族变体待判 | P2（缓采） |
+| 7 | GPT-6 Cyber | OpenAI | 2026-11-06 | CHECK_VARIANT | cyber 专化模型待判 | P2（缓采） |
+| 8 | KT Mi:dm K 3.0 Pro | KT | 2026-11-05（OR 上架） | NEW | 新厂商是否主流待判 | P2（缓采） |
+
+**明确排除**：Motif 3（已在库 2026-08-19，OR 11-02 只是上架滞后）、Particle-1（D59 用户拍板「边界项都不要」）、`:batch` / `:free` 服务档、Pareto 26.10 Preview（多 LLM composite/路由非模型）、Seedream 5.5 与 MiniMax H3-Image（图像生成类，库内实测 0 条纯图像生成模型）、Qwen4-Plus / Flash / 27B（未开放，只能观察）。
+
+## 四、S2 采集结果（5 条）
+
+| model_id | 发布日 | 关键规格 | access | 定价 |
+|---|---|---|---|---|
+| `alibaba:qwen-4-max-preview:base` | 2026-11-11 | 1M ctx / max_output 393,216；文本+图片+视频；思考默认开启，effort low/medium/xhigh | 闭源 API，仅 Token Plan；预览期 11-11 10:00–11-25 24:00 | 无按量价，六键 null |
+| `google:gemini-4-hydrogen:base` | 2026-11-12 | 1M 输入 / 最高 1M 输出；AA high 51 / xhigh 54；Terminal-Bench 4.1 57.0% | 闭源 API | $1.50 / $7.50 USD |
+| `inclusionai:ling-3.2-flash:base` | 2026-11-06 | 560B/25B MoE；1M ctx；原生图像+文本+视频输入 | API 已上线；权重未放出（HF 无仓） | $0.30 / $0.90（T1，媒体转述官方） |
+| `thinking-machines:inkling-2-small:base` | 2026-11-05 | 594B/17B MoE；1M 训练上下文；text+image；variable effort | **开放权重 Apache-2.0**（HF 仓已上线）；Tinker/第三方 API；本地可部署 | $0.30 / $1.00，cached $0.03 USD |
+| `baidu:ernie-5.5-flash-preview:base` | 2026-11-11 | 280B/14B MoE；1M ctx；>200 tokens/s | API 已上千帆；权重 11-25 前 Apache-2.0 | 官方 CNY 分时价，因库内 currency 必须 USD 且无汇率依据，六键 null、数值进 notes |
+
+### 关键判定
+
+1. **Qwen4-Max Preview**：官方 model id `qwen4-max-preview`，本库三段式按 Qwen 家族既有连字符归一为 `qwen-4-max-preview`。预览期只到 11-25，到期后需复查转正式版或下线。
+2. **Gemini 4 Hydrogen**：官方原文明确与 Carbon / Argon 分工，Hydrogen 是快速执行档，不是 Argon 的变体；日期取 Google 官方 11-12（北京 11-13 上线）。
+3. **Ling 3.2 Flash**：官方文档页元数据 11-05、官方团队 11-06 宣布，取 11-06；OR 11-13 才上架 `:free` 档，属上架滞后。权重尚未放出，`open_weights=false`，license 留 null，不照抄 3.1 的 MIT。
+4. **Inkling 2 Small**：官方新闻页 11-05 说「intend to make weights available next week」；截至 11-14，HF `thinkingmachines/Inkling-2-Small` 已上线、license=apache-2.0 ⇒ 按开放权重记。上下文口径冲突：model card/新闻页 1M，Tinker 服务 64K/256K；标称记 1M，服务上限进 notes。
+5. **ERNIE 5.5 Flash Preview**：S0 原记 11-13 是百度世界大会报道日；官方 release 页与媒体均记 11-11，按 11-11 修正。Base（11-05，预训练）与 Preview（11-11，后训练）分列两条，不合并。
+
+## 五、S3 合并
+
+- Dry run：`add_record=5`，无覆盖、无冲突。
+- Apply：主库 1043 → 1048；`model_data_tool.py` 自动备份。
+- 全库门禁：1048 条 / ERROR 0 / WARN 0。
+- `candidate_diff` 复跑 5 条：**EXISTS 5 / NEW 0**；ERNIE 的 closest 因名称 token 全重合命中 `ernie-5.5-flash-base`，人工确认 Preview 独立行已在库。
+
+## 六、S4 体检
+
+- `qa_outliers.py`：27 项注册 + r1/r2/a6 跨记录 + v3 覆盖率 = 31 项。
+- 汇总：`o1=10`、`c4=2`、`r1=0`、`r2=0`；其余项与 D59 基线同量级，无新增硬错。
+- 报告：`temp/d60/d60_qa_outliers.md`。
+
+## 七、S5 发布
+
+- 批次台账：`b354w1` 已登记（356 → 357），`submitted_files` 5 个。
+- 本轮新增 / 修改：`model_data_v2.jsonl`、`docs/batch_claim_ledger.jsonl`、`scripts/d60_s2_build.py`、`CHANGELOG.md`、`docs/D60_REPORT.md`、5 个 `incoming/models/b354w1__*.jsonl`。
+- commit / push 见本轮 git 操作。
+
+## 八、遗留与待复核
+
+- **Ling 3.2 Flash**：权重许可 / 后价 / max output / 知识截止日待补；官方价目表未列 3.2，现价按 T1 媒体口径。
+- **ERNIE 5.5 Flash Preview**：11-25 权重发布后需重采 `open_weights` / `license`；最大输出、知识截止待补；CNY 价未折 USD。
+- **Qwen4-Max Preview**：参数量 / 架构、Token Plan 具体额度价待补；11-25 预览期结束后复查正式版。
+- **Gemini 4 Hydrogen**：官方 API 文档的 max output / 模态 / 缓存价待复核（当前缓存价来自 OpenRouter）。
+- **S0-b**：Arena 快照仍为 11-08，下轮需重新抓取；P2 三条（SWE-2 Flash / GPT-6 Cyber / KT Mi:dm K 3.0 Pro）未采。
+- **D59 遗留**：`meituan:longcat-2.5` 发布日 null、`zhipu:glm-5.3-flashx-legal` 日期/权重口径、讯飞 Spark X2.6 定价、Anthropic release-notes 地区封锁复测、Hy4 GA 权重、Meta/Google 官方域可达性、丁类 4 条。
