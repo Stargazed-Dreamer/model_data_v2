@@ -75,5 +75,32 @@
 - **ERNIE 5.5 Flash Preview**：11-25 权重发布后需重采 `open_weights` / `license`；最大输出、知识截止待补；CNY 价未折 USD。
 - **Qwen4-Max Preview**：参数量 / 架构、Token Plan 具体额度价待补；11-25 预览期结束后复查正式版。
 - **Gemini 4 Hydrogen**：官方 API 文档的 max output / 模态 / 缓存价待复核（当前缓存价来自 OpenRouter）。
-- **S0-b**：Arena 快照仍为 11-08，下轮需重新抓取；P2 三条（SWE-2 Flash / GPT-6 Cyber / KT Mi:dm K 3.0 Pro）未采。
+- **S0-b**：Arena 11-08 快照已补导入（329 条 / 112 条记录）；下轮仍需重新抓取，P2 三条（SWE-2 Flash / GPT-6 Cyber / KT Mi:dm K 3.0 Pro）未采。
 - **D59 遗留**：`meituan:longcat-2.5` 发布日 null、`zhipu:glm-5.3-flashx-legal` 日期/权重口径、讯飞 Spark X2.6 定价、Anthropic release-notes 地区封锁复测、Hy4 GA 权重、Meta/Google 官方域可达性、丁类 4 条。
+
+## 九、数据源修复（2026-11-14，补录，不新增模型）
+
+**背景**：D60 排名附件把 `temp/d40_aa_models.json` 当作 AA 10-30 快照，并把主库 arena 说成 11-08；实际该 AA 文件是 09-14 基线副本（735 条 / 截止 09-07），主库 arena 主体是 09-02、09-25 少量，11-08 未导入。本轮只补数据，不改排名文件、不新增模型。
+
+### 9.1 Arena 2026-11-08
+
+- 原始：`temp/d39_arena_raw.json`（D60 S0-b 已覆盖为 11-08；text 420 / coding 415 / math 404；`meta=null`；日期取自 `temp/d60/arena_gap_raw.json` 的 `snapshot="2026年11月08日"`）。
+- 导入：`scripts/d60_import_arena_elo.py --snapshot 2026-11-08 --apply`；新增 **329 条 / 112 条记录**；其中 12 条记录此前完全无 arena。
+- 目标：MiMo-V2.6-Pro text 1480 #29 / coding 1538 #13 / math 1482 #35；MiMo-V2.6-Flash 1448 #85 / 1511 #57 / 1468 #58；Inkling 2 Small text 1412 #151 / coding 1486 #106（无 math）。
+- 未覆盖：M3.1 / Hy4 / Ling 3.2 / Qwen4-Max / ERNIE 5.5 不在 11-08 三榜；Qwen4-Plus 是另一模型；Gemini 4 Hydrogen 不在榜。
+- 备份：`backups/model_data_v2.pre-d60-arena-20261114-150949.jsonl`。
+
+### 9.2 AA 2026-11-14
+
+- 旧文件：`temp/d40_aa_models.json`（735 条 / 362 open / max releaseDate 2026-09-07；SHA256 `323C...BAAA`），与 `temp/d51_baseline/` 副本相同 ⇒ 是旧副本，不是 10-30 快照。
+- 当前：`temp/d60/aa_models_20261114.json`（981 条；185 open true / 105 false / 691 null；113 有 II；max releaseDate 2026-11-12；页面标注 `AA Intelligence Index v5.0.1`）。
+- 导入：`scripts/d60_import_aa.py --apply`；exact 匹配 329 条记录；新增 **261 条 0–1 单项分 / 31 条记录**；目标 MiMo Pro 9、MiMo Flash 9、M3.1 9、Hy4 GA 4、Inkling 2 10；Hy4 Preview 未匹配（AA 的 `tencent-hy4` 是 GA，Preview 未被收录）。
+- 口径：只补 0–1 单项分，**不导入 II v5.0.1**（C-2 复合指数不导）；当前 II 只留原始快照。`scores` 新版字段映射见脚本 `BENCH_MAP`（17 键）；未映射的 `hle-diamond` / `critpt-v2-hard` / `frontiercode*` / `tau3-banking` / `livecodebench` / `healthbench*` 等暂不导入。
+- 备份：`backups/model_data_v2.pre-d60-aa-20261114-151005.jsonl`。
+
+### 9.3 验收与未补
+
+- 全库 **1048 / ERROR 0 / WARN 0**；QA 报告 `temp/d60/qa_after_datafix.txt`，汇总与补前 `temp/d60/qa_baseline_before_datafix.txt` 完全一致（`o1=10 / c4=2 / r1=0 / r2=0 / b2=10`），无新增硬错。
+- 主库 `benchmarks.independent` 总条数 2458；`benchmarks.arena_elo` 总条数 1069；arena 日期新增 `2026-11-08`（329 条）。
+- **未补（源覆盖问题，不是脚本可补）**：M3.1 / Hy4 Preview 无 Arena；Hy4 Preview 无 AA；致知 logic 无 MiMo/Hy4；致知 code_v3 无合成分（D58 不写主库）；galbands/atmeplz/arenaofbias 为 T3 / `in_main=false`；OpenCompass/epoch 不覆盖 Xiaomi/Tencent/M3.1。
+- 排名文件 `temp/d60/open model top5 20261114.md` **未修改、未重算**（用户明确“不用再出榜单”）；数据源更正见 `temp/d60/data_source_correction_20261114.md`。

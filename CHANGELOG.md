@@ -25,11 +25,18 @@
 - **P0 2 条**：Qwen4-Max Preview（11-11，1M ctx / 393,216 max output / 文本+图片+视频，仅 Token Plan、预览期到 11-25，无按量价六键 null）；Gemini 4 Hydrogen（11-12，1M 输入/输出、$1.50/$7.50、AA 51/54、Terminal-Bench 4.1 57.0%，官方定位为 Carbon/Argon 的快速执行档而非 Argon 后继）。
 - **P1 3 条**：Ling 3.2 Flash（11-06，560B/25B MoE、1M、原生图/文/视频，API 已上线但权重未放出 ⇒ `open_weights=false`，定价 $0.30/$0.90 为 T1 转述）；Inkling 2 Small（11-05，594B/17B MoE、text+image、1M 训练上下文，HF `thinkingmachines/Inkling-2-Small` 已上线 Apache-2.0 ⇒ `open_weights=true`，Tinker $0.30/$1.00、cached $0.03）；ERNIE 5.5 Flash Preview（11-11，280B/14B MoE、1M、>200 tok/s，API 上千帆，权重 11-25 前 Apache-2.0 ⇒ 当前 `open_weights=false`；与 D59 Base 分列）。
 - **批次** `b354w1` 已登记（`docs/batch_claim_ledger.jsonl` 356 → 357），`submitted_files` 5 个。
-- **附带报告** `temp/d60/open_model_top5_20261114.md`：AA 2026-10-30 快照、362 条开源权重口径下，综合前五 GLM-5.3 (max) / Kimi K3 (max) / GLM-5.3-Flash / Qwen3.8 2.4T A95B / Qwen3.8-Flash-Next；编程前五 GLM-5.3 (max) / GLM-5.3-Flash / Kimi K3 (max) / Qwen3.8-Flash-Next / Qwen3.8 2.4T A95B。
+- **附带报告** `temp/d60/open model top5 20261114.md`：当时用的是**旧 AA 副本**（`temp/d40_aa_models.json`，735 条 / 内容截止 2026-09-07），不是 AA 10-30 快照；该报告未重算，数据源问题见 `temp/d60/data_source_correction_20261114.md`。
 
 ### Changed
 
 - `model_data_v2.jsonl` +5；`docs/batch_claim_ledger.jsonl` +1；新增 `scripts/d60_s2_build.py`、`docs/D60_REPORT.md`、5 个 `incoming/models/b354w1__*.jsonl`。
+
+### 数据源修复（补录，不新增模型）
+
+- **Arena**：`temp/d39_arena_raw.json` 实为 **2026-11-08** 快照（text 420 / coding 415 / math 404；`meta=null`），用 `scripts/d60_import_arena_elo.py --snapshot 2026-11-08` 补 **329 条 / 112 条记录**；MiMo Pro/Flash 各 3 条、Inkling 2 text/coding 2 条；主库 arena 日期补齐 11-08。
+- **AA**：`temp/d40_aa_models.json` 是 09-14 基线副本（735 条 / 截止 09-07），不是 10-30 快照；当前 AA 页 **981 条 / 截止 11-12 / Intelligence Index v5.0.1**。用 `scripts/d60_import_aa.py` 补 **261 条 0–1 单项分 / 31 条记录**（MiMo Pro/Flash 各 9、M3.1 9、Hy4 GA 4、Inkling 2 10；Hy4 Preview 未收录）。
+- **口径**：AA 综合指数仍不写入 `benchmarks.independent`（C-2“复合指数不导”）；当前 II v5.0.1 只留在 `temp/d60/aa_models_20261114.json` 与 `.meta.json`，避免与 v4.1.1 混比。
+- **验收**：全库 **1048 / ERROR 0 / WARN 0**；QA 与补前一致（`o1=10 / c4=2 / r1=r2=0 / b2=10`）；备份 `backups/model_data_v2.pre-d60-arena-20261114-150949.jsonl`、`backups/model_data_v2.pre-d60-aa-20261114-151005.jsonl`。
 
 ### 口径与验收
 
