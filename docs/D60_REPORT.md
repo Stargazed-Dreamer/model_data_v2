@@ -104,3 +104,16 @@
 - 主库 `benchmarks.independent` 总条数 2458；`benchmarks.arena_elo` 总条数 1069；arena 日期新增 `2026-11-08`（329 条）。
 - **未补（源覆盖问题，不是脚本可补）**：M3.1 / Hy4 Preview 无 Arena；Hy4 Preview 无 AA；致知 logic 无 MiMo/Hy4；致知 code_v3 无合成分（D58 不写主库）；galbands/atmeplz/arenaofbias 为 T3 / `in_main=false`；OpenCompass/epoch 不覆盖 Xiaomi/Tencent/M3.1。
 - 排名文件 `temp/d60/open model top5 20261114.md` **未修改、未重算**（用户明确“不用再出榜单”）；数据源更正见 `temp/d60/data_source_correction_20261114.md`。
+
+## 十、后续补录：Hy4 flash（2026-11-16，b355w1）
+
+**触发**：用户 2026-11-16 看到腾讯混元 Hy4 flash 发布后要求“补”。
+
+- 记录：`tencent:hunyuan-hy4-flash:base`；`full_name=Tencent Hy4 flash`；`release_date=2026-11-16`；`positioning=中端/多模态/工具调用增强/推理增强`。
+- 规格：224B 总参（含 64B Engram）/12B 激活；1M 上下文、最大输入 960K、最大输出 64K；hybrid attention + LatentMoE + Engram；KV cache 为 Hy3 的 1/24、Hy4 的 1/6；解码 >150 tok/s。
+- 价格：USD `$0.070 / $0.281 / $0.003`（input/output/cached）；人民币刊例价 `¥0.5 / ¥2 / ¥0.02` 入 `pricing.notes`；11-30 前 TokenHub 5 折、WorkBuddy 免费。
+- 开源：`open_weights=false`、`license=null`、`local_deployment=false`；官方明确“计划开源权重”，但未给日期，不照抄 Hy4 preview 的 Apache-2.0。
+- 评测：官方 WorkIndex 8 套 + 7 个公开 Agent 基准名称；正文未给完整数值，`benchmarks` 三数组留空；第三方 TB4.0 19.2 未入 `independent`。
+- 验收：主库 **1048 → 1049**；门禁 **1049 / ERROR 0 / WARN 0**；QA `o1=10 / c4=2 / r1=r2=0 / b2=10`，`a4a=52`（+1，新记录按保守口径将 `output.image` 留 null，非硬错），`a7` 经 `version=4-flash` 归零。
+- 备份：`backups/model_data_v2.pre-hy4flash-20261116-230244.jsonl`（1048 条，无目标记录）。
+- 批次：`b355w1` 已登记（357 → 358），`submitted_files` 1 个；incoming `incoming/models/b355w1__tencent__hunyuan-hy4-flash__base.jsonl`。

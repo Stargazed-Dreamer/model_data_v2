@@ -38,6 +38,12 @@
 - **口径**：AA 综合指数仍不写入 `benchmarks.independent`（C-2“复合指数不导”）；当前 II v5.0.1 只留在 `temp/d60/aa_models_20261114.json` 与 `.meta.json`，避免与 v4.1.1 混比。
 - **验收**：全库 **1048 / ERROR 0 / WARN 0**；QA 与补前一致（`o1=10 / c4=2 / r1=r2=0 / b2=10`）；备份 `backups/model_data_v2.pre-d60-arena-20261114-150949.jsonl`、`backups/model_data_v2.pre-d60-aa-20261114-151005.jsonl`。
 
+### 补录（2026-11-16）
+
+- **Hy4 flash**：`tencent:hunyuan-hy4-flash:base`（2026-11-16，224B 总参含 64B Engram / 12B 激活，1M 上下文、最大输入 960K / 输出 64K，原生多模态、图片理解；API-only，官方计划开源但未给日期 ⇒ `open_weights=false` / `license=null`；USD `$0.070 / $0.281 / $0.003`，CNY `¥0.5 / ¥2 / ¥0.02` 入 notes；benchmarks 三数组留空，未把第三方 TB4.0 19.2 当 independent）。
+- 主库 **1048 → 1049**；门禁 **ERROR 0 / WARN 0**；QA 硬错与 D60 基线一致，`a4a=52`（+1，`output.image` 按保守口径留 null，非硬错）。
+- 批次 `b355w1` 已登记（357 → 358）；incoming `b355w1__tencent__hunyuan-hy4-flash__base.jsonl`。
+
 ### 口径与验收
 
 - **5/5 单文件门禁 ERROR 0/WARN 0**；全库 **1048 / 0 / 0**；`qa_outliers` `r1=0 / r2=0`，硬错 `o1=10 / c4=2` 与 D59 基线一致，无新增硬错。
