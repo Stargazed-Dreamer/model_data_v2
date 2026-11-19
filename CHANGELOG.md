@@ -16,6 +16,30 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D61] - 2026-11-19
+
+**榜单刷新 + 新增 4 条**：AA 2026-11-19 快照（535 releases / 436 model rows）刷新 562 条已有 AA 条目、涉及 76 条记录；Arena 镜像 2026-11-11（text 421 / coding 416 / math 404）补 326 条 / 111 条记录，另补 5 条默认档（Gemini 4 Hydrogen high ×3、Kimi K3.1 Pro max ×2）⇒ 331 条 / 113 条记录；主库 **1049 → 1053（+4）**；门禁 **ERROR 0 / WARN 0**，硬错与 D60 基线一致。详见 `docs/D61_REPORT.md`。
+
+### Added
+
+- **Gemini 4 Neon**（2026-11-18，1M ctx / 四档 thinking / $3 / $15、cached $0.15；官方称 AA II xhigh 61、Vals #2、Agent Arena #2）。
+- **GPT-6.2 Astra**（2026-11-17，ctx 1,050,000 / max output 128,000 / $8 / $40、cache $0.4 / write $10 / batch $4 / $20；AA II 62.14）。
+- **GPT-6.2 Sol**（2026-11-17，ctx 1,050,000 / max output 128,000 / $2 / $10、cache $0.1 / write $2.5 / batch $1 / $5；AA II 57.26）。
+- **Qwen4 Max**（2026-11-16 GA，2.4T 总参 / 71B 激活 + 328B N-gram Embedding、1M ctx、max output 262,144；$1.5 / $4.5；与 Qwen4-Max Preview 分列，不覆盖 Preview）。
+- 批次 `b356w1` 已登记（358 → 359），`submitted_files` 4 个。
+
+### Changed
+
+- `scripts/d61_import_aa.py` 新增：对已有 AA 来源同名条目做 in-place 刷新（旧快照不追加），只刷新 `source_site=Artificial Analysis` 条目；仍只导 17 个 0–1 单项分键，不导综合指数/Elo。
+- `docs/跟踪源清单.md` 更正 AA 页面结构（535 releases + 436 model rows，按 `release.slug` 合并）与 Arena 11-11 快照口径。
+- `model_data_v2.jsonl` +4；`docs/batch_claim_ledger.jsonl` +1；新增 `docs/D61_REPORT.md`、4 个 `incoming/models/b356w1__*.jsonl`。
+
+### 未采 / 待拍板
+
+- **JoyAI-VL-Preview**（AA II 28.04）：官方仅品牌页，无具体 model card / 定价，暂不立行。
+- **Astra for Law 6.2**（AA 仅 `harvey-lab-aa=0.2083`、II null）：疑似 GPT-6.2 Astra 的 legal 垂直变体，暂不立行。
+- **GPT-6.2 `-pro` 档**：OpenRouter 明确 same underlying model + `reasoning.mode=pro` 服务档，不立行。
+
 ## [D60] - 2026-11-14
 
 **增量更新：S0 双轨扫描 + S1 拍板 + S2 采 5 条**：主库 **1043 → 1048（+5）**；门禁 **ERROR 0 / WARN 0**、`r1=r2=0`；无新增硬错。详见 `docs/D60_REPORT.md`。
