@@ -38,6 +38,19 @@
 - `docs/跟踪源清单.md` 补 D62 两段：AA 抓取必须带 `--retry 2 --retry-delay 5`（首连 21s 超时）、II v5.0.2 不跨版本比；Arena 11-22 行数据在 `d[board]["rows"]`、本轮 `votes` 未取到。
 - `model_data_v2.jsonl` +7；`docs/batch_claim_ledger.jsonl` +1；新增 `docs/D62_REPORT.md`、7 个 `incoming/models/b357w1__*.jsonl`。
 
+### Fixed（D62-B · 同日反向审计）
+
+- 用户质疑「国内基本都开源，是否有老模型已开源却仍记闭源」，对 438 条 `open_weights=false` + 23 条 `=null` 反向审计，改 **11 条**（`open_weights` true 599 → **604**、false 438 → 434）：
+  - `inclusionai:ling-3.1-flash:base` false→**true + MIT**（2026-10-15 官方开源，HF 三仓）；
+  - `inclusionai:ling-3.0-flash-sante:base` null→**true + MIT**（HF 已有独立仓）；
+  - `microsoft:wizardlm-2-70b:base` false→**true**（与同系列 7B/8x22B 一致）；
+  - `mistral:ministral-8b:base` / `:2410` false→**true + MRL 0.1**（MRL 口径与 Mistral Large 2 系统一）。
+- **license 纠正 5 条**：`mistral-large:2407` / `:2411` / `mistral-large-2` / `mistral-large-2.1` 的 `Apache 2.0` → **`Mistral Research License (MRL 0.1)`**；`mistral:codestral:base` → **`MNPL-0.1`**。HF 仓 license 标签本就分别是 `mrl` / `mnpl`。
+- `meituan:longcat-2.5:base` 的 `license` null → **MIT**（官方开源公告与模型卡）。
+- 核实后维持闭源：ERNIE X1 / ERNIE 5.0-5.1、SenseNova 6.8 Flash、Hunyuan-T1 / Hunyuan 2.0 / HunyuanVision 系、Step-1/2/1o、LongCat-2.5 Preview、GLM-4/4-Plus、abab 系、豆包 Seed 系、阿里 Max/Plus/Turbo 线等。
+- **口径声明**：`open_weights` 按「权重能否公开下载」判定，商用/地区限制记在 `license`（Gemma Terms、Llama Community、MRL、MNPL 同此）。
+- 待跟踪：`stepfun:step-5`（"Open weights are coming"）、`tencent:hunyuan-vision-1.5-thinking`、`zhipu:glm-5.4`（"计划负责任开源"）、`minimax:minimax-m4`（"数周内"）。
+
 ### 未采 / 待拍板
 
 - **P2 观察（7 条）**：MiniCPM5-15B-A2.5B（II 10.85、价格 0）、LingSante-3.1-flash（仅 1 分）、LingSante-3.1-air-VL（仅 OpenRouter）、Mi:dm K 3.0 Pro（II 10.58、无定价）、Solar Pro 4 Contributor、Solar Mini 4.5、DaisyRose-27B。

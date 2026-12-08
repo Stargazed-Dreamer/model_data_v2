@@ -5,6 +5,7 @@
 - 主库：**1053 → 1060（+7）**，批次 `b357w1`。
 - 新增 7 条：MiniMax-M4、GLM-5.4、Step 5、Amazon Ergo、Qwen4-35B-A3B、Ling-3.2-air、Inkling 2 Mini（用户拍板 P0+P1）。
 - 字段补正 5 条：Ling-3.2-flash / Hy4（770B）/ Hy4 flash 的 `open_weights` + `license`，ERNIE-5.5-Flash-Preview 的 `license` 去“计划”，Step 5 Preview 的 `release_date`。
+- **反向审计（D62-B）11 条**：按用户质疑核查「已开源仍记闭源」，`open_weights=true` 599 → **604**，详见 §九。
 - 榜单刷新：AA 2026-12-05 快照（**Intelligence Index v5.0.2**，550 releases / 443 model rows）；Arena 镜像 **2026-11-22** 快照（text 427 / coding 422 / math 410）。
 - 门禁：**1060 条 / ERROR 0 / WARN 0**。
 - 体检：硬错 `o1=9 / c4=2`（o1 由 D61 的 10 降至 9，因 Step 5 Preview 补上发布日期）；`r1=0 / r2=0`；无新增硬错。
@@ -130,3 +131,60 @@
 - **Arena 镜像滞后**：页面最新快照 11-22，距抓取日约 2 周半；下轮先核对 `versionTime` 是否更新。本轮 flight 流未取到 `votes` / `dataSource`，若需逐条票数须改走 API 路径。
 - **6 条新模型无 Arena elo**：MiniMax-M4 / GLM-5.4 / Step 5 / Ergo / Qwen4-35B-A3B / Ling-3.2-air 均未进 11-22 榜，等下一期快照。
 - **D61 遗留三条**（JoyAI-VL-Preview / Astra for Law 6.2 / GPT-6.2 `-pro`）口径未变，仍未立行。
+
+## 九、D62-B 反向审计：已开源但库里仍记闭源
+
+用户提问「国内的基本上都是开源模型，这几个可以说目前闭源，但有没有老的模型已经开源了我们还记着闭源的」。据此对全库 `open_weights=false`（438 条）/ `=null`（23 条）做反向审计：按厂商与家族关键词筛出可疑记录，再逐条对 HF 官方仓与官方公告核实。
+
+### 已改（11 条）
+
+**A. open_weights 方向错误（权重已公开可下载，库里记闭源/未定）**
+
+| model_id | before → after | 依据 |
+|---|---|---|
+| `inclusionai:ling-3.1-flash:base` | false/false/null → **true/true/MIT** | 2026-10-15 官方博客《Ling-3.1-flash 正式开源》，HF 三仓（Ling-3.1-flash / -base / -1019）+ ModelScope，MXFP4+FP8 量化版 |
+| `inclusionai:ling-3.0-flash-sante:base` | null/null/null → **true/true/MIT** | HF 现有 `inclusionAI/Ling-3.0-flash-Sante` 独立仓（D41 采集时尚未上架，仅 OpenRouter） |
+| `microsoft:wizardlm-2-70b:base` | false → **true**，license→Llama-2 Community License | 原 notes 即写明「开源权重发布（microsoft/WizardLM-2-70B）」；同批 7B / 8x22B 在库内均记 true |
+
+**B. MRL / MNPL 口径统一（权重开放，但 license 被误填 Apache 2.0）**
+
+| model_id | license before → after |
+|---|---|
+| `mistral:mistral-large:2407` / `:2411` / `mistral-large-2:base` / `mistral-large-2.1:base` | `Apache 2.0 (Mistral)` → **`Mistral Research License (MRL 0.1)`** |
+| `mistral:codestral:base` | `Apache 2.0 (Mistral)` → **`Mistral AI Non-Production License (MNPL-0.1)`** |
+| `mistral:ministral-8b:base` / `:2410` | false/false/null → **true/true/MRL 0.1** |
+
+- MRL / MNPL 都是「权重可公开下载、商用需另购授权」，库内 Mistral Large 2 系原本就按「可下载=true」记，Ministral 8B 两条却按「非 Apache 即 false」记 —— 同一许可两种判法。本轮统一为**权重可下载即 true、商用限制写 license**（对照：Ministral 3B 是 Commercial License、权重不公开，仍 false）。
+- HF 仓 `mistralai/Mistral-Large-Instruct-2407|2411` 与 `Codestral-22B-v0.1` 的 license 标签分别是 `mrl` 与 `mnpl`，不是 Apache 2.0。
+
+**C. license 补空**
+
+| model_id | before → after | 依据 |
+|---|---|---|
+| `meituan:longcat-2.5:base` | null → **MIT** | 官方公告《LongCat-2.5 正式开源》与 HF 模型卡均明确 MIT（1.6T/480B 激活、1M ctx、另有 W4A4 仓） |
+
+### 核实后仍属闭源（不改）
+
+- **百度**：ERNIE X1（"X1 reasoning model … remain closed-weights with API-only access"）、ERNIE 5.0 / 5.1（5.x 语言模型权重从未发布，开源的是 ERNIE 4.5 系列）。
+- **商汤**：SenseNova 6.8 Flash（正式版"未开源权重，仅可通过平台调用"；开源的是 6.8 Code2Video 与 Loop-9B-Preview，非 flash 本体）。
+- **腾讯**：Hunyuan-T1 与 Hunyuan 2.0 仍为 API-only；HunyuanVision 系（`hunyuan-large-vision`、`hunyuan-vision-1.5-thinking`）在 HF `tencent` 组织下无对应权重仓（有 HunyuanOCR / Image / Video / 3D，无 vision 大模型）。
+- **阶跃**：Step-1 / Step-2 / Step-1o-turbo 均闭源（开源线是 Step-3.5 / 3.7 Flash 与 Step-5 Preview）。
+- **美团**：`longcat-2.5-preview` 仍是 API-only，正式版 `longcat-2.5` 才开源 —— preview 与 GA 是两个 checkpoint。
+- **智谱** GLM-4 / GLM-4-Plus / GLM-5V-Turbo、**MiniMax** abab 系、**字节** 豆包/Seed API 系、**阿里** 全部 Max/Plus/Turbo/Flash 托管线、**蚂蚁** Bailing-Pro、**讯飞** Spark、**百川**、**零一万物** Yi、**中科闻歌/360/浪潮/中兴/云知声/联想** 等：均为托管闭源或端侧专有，维持 false。
+
+### 待跟踪（承诺/预告开源但未兑现）
+
+| model_id | 状态 | 备注 |
+|---|---|---|
+| `stepfun:step-5:base` | 官方 "Open weights are coming"，无日期 | 本轮 D62 新采，正式版闭源；Preview 已开源（StepFun Model License 1.0） |
+| `tencent:hunyuan-vision-1.5-thinking:base` | GitHub 称将开源，checkpoints 未发布 | 下轮 S0 复查 HF `tencent` 组织 |
+| `zhipu:glm-5.4:base` | 官方「计划负责任开源」，未给日期 | 本轮 D62 新采 |
+| `minimax:minimax-m4:base` | 官方「数周内」，HF/GitHub 现只有 README | 放出后需改 open_weights + license |
+
+### 遗留待核
+
+- `mbzuai:hybrid-phi-mamba-1.5b:base`：学术论文模型，本轮检索被限流未取得 HF 仓证据，未改。
+- `google:signgemma:base`：Gemma 家族但未确认正式发布，维持 false。
+- `naver:llama-*-base` 4 条：无官方文档，属占位记录，未动。
+- **口径提示**：`open_weights` 现按「权重能否公开下载」判定，商用/地区限制一律记在 `license`；若日后改为「许可是否允许商用」，MRL / MNPL / Gemma Terms / Llama Community License 等一大批记录需重判（建议另开一轮专项，不做增量轮内切换）。
+
