@@ -16,6 +16,34 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D62] - 2026-12-08
+
+**榜单刷新 + 新增 7 条 + 字段补正 5 条**：AA 2026-12-05 快照（**Intelligence Index v5.0.2**，550 releases / 443 model rows）匹配 340 条记录、新增 40 条 / 刷新 565 条、涉及 84 条记录；Arena 镜像 2026-11-22（text 427 / coding 422 / math 410）补 335 条 / 115 条记录；主库 **1053 → 1060（+7）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1` 由 10 降至 9、`c4=2` 持平。详见 `docs/D62_REPORT.md`。
+
+### Added
+
+- **MiniMax-M4**（2026-12-03，2.74T 总 / 66B 激活 / 384 路由专家、1M ctx、MFlashKV；$0.8 / $3.1、cache $0.05；权重官方“数周内”，暂 `open_weights=false`）。
+- **GLM-5.4**（官方 2026-11-23，750B Dense + Loop Transformer、1M ctx / 128K 输出、默认 effort=max；¥8 / ¥28、缓存 ¥2；三档 effort 按惯例只立 max 档，Low 31.02 / High 35.86 仅入 notes）。
+- **Step 5**（官方 2026-12-01，600B 总 / 27B 激活 / 92 层、1M ctx / 64K 输出；$1 / $2.7、cache $0.05；闭源，与 `stepfun:step-5-preview:base` 分列不覆盖）。
+- **Amazon Ergo**（2026-12-01，1.1T 总 / 55B 激活 / 纯文本、1M ctx / 128K 输出；$1 / $3；**开放权重**，Amazon Ergo Open-Weights License）。
+- **Qwen4-35B-A3B**（2026-12-04，35B 总 / 约 3B 激活 + 20B N-gram Embedding + 2B MTP、1M ctx；**Apache-2.0**；¥0.4 / ¥2.4、缓存 ¥0.02）。
+- **Ling-3.2-air**（2026-11-23，124B 总 / 5.5B 激活、原生 ctx 262,144；**MIT**；¥0.5 / ¥1.5）。
+- **Inkling 2 Mini**（2026-11-20，26.4B 总 / 3.4B 激活 looped transformer、1.05M ctx / 65,536 输出；**Apache-2.0**；Tinker $0.15 / $0.015 / $0.50；Arena 11-22 text 1367 / coding 1471）。
+- 批次 `b357w1` 已登记（359 → 360），`submitted_files` 7 个。
+
+### Changed
+
+- **字段补正 5 条**（本轮联网复核）：`inclusionai:ling-3.2-flash:base`、`tencent:hunyuan-hy4:base`、`tencent:hunyuan-hy4-flash:base` 的 `open_weights` / `local_deployment` 由 false 改 **true**、`license` 由 null 改 **MIT** / **Tencent Hy License**（依据 2026-12-07 Ling-3.2-flash 开源、Hy4 与 Hy4 flash 分别于 11 月底 / 11-18 开源）；`baidu:ernie-5.5-flash-preview:base` 的 `open_weights` 改 true、license 去掉“计划 11-25”字样改 **Apache-2.0**（11-23 已上架 HF）；`stepfun:step-5-preview:base` 的 `release_date` 由 null 改 **2026-09-18**（AA 口径，09-20 说留痕）。三条 `open_weights` 变更同步重写 `access.notes`，避免与“未放出 / API-only”矛盾。
+- `scripts/d62_import_aa.py` 新增（缺省 dry-run，`SLUG_ALIAS` 处理 `qwen4-35b-a3b` slug 差异）；`temp/d62/patch_fields.py` 新增（5 条字段补正，缺省 dry-run）。
+- `docs/跟踪源清单.md` 补 D62 两段：AA 抓取必须带 `--retry 2 --retry-delay 5`（首连 21s 超时）、II v5.0.2 不跨版本比；Arena 11-22 行数据在 `d[board]["rows"]`、本轮 `votes` 未取到。
+- `model_data_v2.jsonl` +7；`docs/batch_claim_ledger.jsonl` +1；新增 `docs/D62_REPORT.md`、7 个 `incoming/models/b357w1__*.jsonl`。
+
+### 未采 / 待拍板
+
+- **P2 观察（7 条）**：MiniCPM5-15B-A2.5B（II 10.85、价格 0）、LingSante-3.1-flash（仅 1 分）、LingSante-3.1-air-VL（仅 OpenRouter）、Mi:dm K 3.0 Pro（II 10.58、无定价）、Solar Pro 4 Contributor、Solar Mini 4.5、DaisyRose-27B。
+- **HOLD（3 条）**：Mimo V2.6 Flash MOPD（疑服务档）、JoyAI-VL-Preview（官方材料不足）、Astra for Law 6.2（仅 1 个 harvey-lab 分）。
+- **GLM-5.4 Low/High 档**：若官方后续给独立 model ID 再补行。
+
 ## [D61] - 2026-11-19
 
 **榜单刷新 + 新增 4 条**：AA 2026-11-19 快照（535 releases / 436 model rows）刷新 562 条已有 AA 条目、涉及 76 条记录；Arena 镜像 2026-11-11（text 421 / coding 416 / math 404）补 326 条 / 111 条记录，另补 5 条默认档（Gemini 4 Hydrogen high ×3、Kimi K3.1 Pro max ×2）⇒ 331 条 / 113 条记录；主库 **1049 → 1053（+4）**；门禁 **ERROR 0 / WARN 0**，硬错与 D60 基线一致。详见 `docs/D61_REPORT.md`。
