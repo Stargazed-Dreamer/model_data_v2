@@ -101,7 +101,7 @@
 
 - 批次 `b358w1` 已登记（360 → 361），`submitted_files` 8 个。
 - 新增/修改：`model_data_v2.jsonl`、`docs/batch_claim_ledger.jsonl`、`docs/D63_REPORT.md`、`CHANGELOG.md`、`docs/跟踪源清单.md`、`scripts/d63_import_aa.py`。
-- push 仍不通（`Could not resolve host: github.com`）；D61 起累计 9 个本地 commit 待推。
+- **push 已恢复**：本轮 `git push` 成功（`eb6b899..16c4d44 main -> main`），D61 起积压在本地待推的 commit 一并推送；`origin/main..main` = 0。
 
 ## 八、遗留与待复核
 
