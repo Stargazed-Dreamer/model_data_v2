@@ -16,6 +16,28 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D63] - 2026-12-17
+
+**AA 改版后导入 + 新增 8 条（P0+P1）**：AA 页面改版为 `initialModels` 单层数组（299 条，无 `releaseDate`），新解析器 `temp/d63/aa_parse.py` + 新脚本 `scripts/d63_import_aa.py`：exact 匹配 122 条记录、涉及 86 条、新增 19 条 / 刷新 579 条（8 条新模型中 6 条补上 AA 单项分，MAI Code 2 / 2.1 无 AA 单项分）；Arena（DataLearner 镜像）仍为 2026-11-22 快照，本轮不导入；主库 **1060 → 1068（+8）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1=9 / c4=2` 持平；字段补全：更正 `deepseek:deepseek-v4.1-flash:1017` 的 open_weights 口径（实为 true / MIT，上轮口误）。详见 `docs/D63_REPORT.md`。
+
+### Added
+
+- **GPT-6.3 Astra**（2026-12-11，1.05M ctx / 128K 输出；$8 / $40，cached $0.40，cache_write $10，batch $4/$20；闭源 API；AA 六档 II Low 43.24 / Med 57.24 / High 61.05 / Xhigh 62.17 / Max 64.03 / Persistent 62.96，只取 Max 单项分）。
+- **Muse Ember 1.1**（2026-12-08，1,048,576 ctx / 524,288 输出；$0.07 / $0.35，cached $0.002；闭源；较 1.0 降价 30%）。
+- **DeepSeek-V4.1-Flash-1214**（2026-12-14，552B 总 / 16B 激活 MoE，1,048,576 ctx；**MIT 开源**，HF `deepseek-ai/DeepSeek-V4.1-Flash-1214`；$0.3 / $1.2，cached $0.006）。
+- **MAI Code 2**（2026-11-17，2800B 总 / 77B 激活 MoE，1.05M ctx / 128K 输出；闭源，GitHub Copilot；list $1 / $5，促销 $0.5/$2.5 至 2027-05-17）。
+- **MAI Code 2.1**（2026-12-10，922K ctx，其余 Unknown；闭源，未 rollout、无定价）。
+- **Nex N3-Flash-Preview**（2026-12-12，266B 总 / 13B 激活 MoE，1M ctx；权重未公布，基座 N3-266B-Base 为 Apache-2.0）。
+- **Nanbeige4.3-3B**（2026-12-08 HF 建仓，3B non-embedding / 22 层 looped transformer，524,288 ctx；**Apache-2.0**）。
+- **Solar Mini 4.5**（2026-12-03，34B 总 / 3B 激活 MoE，524,288 ctx；闭源 API + On-premises；$0.10 / $0.40，cached $0.01，促销 $0.03/$0.12 至 2027-01-06）。
+- 批次 `b358w1` 已登记（360 → 361），`submitted_files` 8 个。
+
+### Changed
+
+- `scripts/d63_import_aa.py` 新增（缺省 dry-run；`SLUG_TARGET_RESTRICT["v4-1-flash"]` 只写 `deepseek:deepseek-v4.1-flash:1214`，防同 canon 的 base / -max / 1017 行被写分）。
+- `docs/跟踪源清单.md` 补 D63 两段：AA 改版为 `initialModels` 单层数组 / 无 `releaseDate`；Arena 仍 11-22，本轮不导。
+- `model_data_v2.jsonl` +8；`docs/batch_claim_ledger.jsonl` +1；新增 `docs/D63_REPORT.md`、`scripts/d63_import_aa.py`。
+
 ## [D62] - 2026-12-08
 
 **榜单刷新 + 新增 7 条 + 字段补正 5 条**：AA 2026-12-05 快照（**Intelligence Index v5.0.2**，550 releases / 443 model rows）匹配 340 条记录、新增 40 条 / 刷新 565 条、涉及 84 条记录；Arena 镜像 2026-11-22（text 427 / coding 422 / math 410）补 335 条 / 115 条记录；主库 **1053 → 1060（+7）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1` 由 10 降至 9、`c4=2` 持平。详见 `docs/D62_REPORT.md`。
