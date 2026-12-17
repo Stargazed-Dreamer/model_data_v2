@@ -16,6 +16,25 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D64] - 2026-12-17
+
+**D63 遗留 4 项拍板落地（合改 + 删 + 扩 + 补）**：主库 **1068 → 1065（删 4，增 1）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1=9 / c4=2` 持平。详见 `docs/D64_REPORT.md`。
+
+### Added
+
+- **Nanbeige4.3-33B**（`nanbeige-llm-lab:nanbeige4.3-33b:base`，2026-10-24 HF 建仓，Apache-2.0；Dense 33.12B、52 层、524,288 ctx / 262,144 输出；开放权重 `api=null`；AA 单项分 +9）。批次 `b359w1` 已登记（361 → 362）。
+- `scripts/d64_import_aa.py`：`BENCH_MAP` 由 17 键扩到 **24 键**（+ terminalbench-4-1 / terminal-bench-science / hle-diamond / frontiercode-2-0 / critpt-v2-hard / livecodebench / tau3-banking）；AA 2026-12-17 快照重导：exact 匹配 123 条记录 / 涉及 2 条 / 新增 9 / 刷新 1 / 未变 598 / 非 AA 同名跳过 849。
+
+### Changed
+
+- `mbzuai:hybrid-phi-mamba-1.5b:base`：access 实改 open_weights=true / api=false / local_deployment=true；license null → MIT；`access.notes` / `pricing.notes` 改写，notes 与 source_urls 补 HF `goombalab/Hybrid-Phi-Mamba` 证据。
+- 6 条备注补注：GPT-6.3 Astra（cutoff 2026-05-18 官方页确认）、Muse Ember 1.1（官方博客存在）、DeepSeek-V4.1-Flash-1214（HF 全量 763.2B 口径）、Nex N3-Flash-Preview（官方确认）、SignGemma（SL2T 承接、未开源）、Step 5（max_output 64K 闭环）。
+- `baidu:ernie-4.5-300b-a47b:base` 的 AA `LiveCodeBench` 条目随新键命中刷新为 2026-12-17 快照（0.467 → 0.4667）。
+
+### Removed
+
+- `naver:llama-{7b,13b,33b,65b}:base` 4 条（无官方来源；dry-run 列清单后删除，完整记录留档 `temp/d64/deleted_naver_llama_records.jsonl`）。
+
 ## [D63] - 2026-12-17
 
 **AA 改版后导入 + 新增 8 条（P0+P1）**：AA 页面改版为 `initialModels` 单层数组（299 条，无 `releaseDate`），新解析器 `temp/d63/aa_parse.py` + 新脚本 `scripts/d63_import_aa.py`：exact 匹配 122 条记录、涉及 86 条、新增 19 条 / 刷新 579 条（8 条新模型中 6 条补上 AA 单项分，MAI Code 2 / 2.1 无 AA 单项分）；Arena（DataLearner 镜像）仍为 2026-11-22 快照，本轮不导入；主库 **1060 → 1068（+8）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1=9 / c4=2` 持平；字段补全：更正 `deepseek:deepseek-v4.1-flash:1017` 的 open_weights 口径（实为 true / MIT，上轮口误）。详见 `docs/D63_REPORT.md`。
