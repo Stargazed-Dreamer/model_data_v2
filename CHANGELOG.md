@@ -16,6 +16,32 @@
 - **D52 遗留待拍板（D53 未涉及，2 项仍开放）**：~~库内 32 条 `pricing.confidence=T0` 却挂非官方源的系统性归因缺陷~~ → **仍开放**（D52 已在 notes 留痕，建议专项）；~~backlog 948 条存量长尾补全~~ → **仍开放**（D52 C4 未选）。
 - **D56 遗留待拍板（8 项开放，`docs/D56_REPORT.md` §4）**：`gemini-4-argon` 型号名待 Google 一手页确认（ai.google.dev 本环境不可达）；`qwen-3.5-plus` 的 rd 2026-02-15 为快照推导值；`alibaba:qwen-3.5-flash:base` 的 Epoch AI 三条跑分原始 Model version 实为 qwen3.5-plus（疑似历史错配，建议另案核查）；`cognition:swe-2` 的 ctx / max_output 官方未列；`stepfun:step-5-preview` 承诺 2026-10-15 放权重（兑现后需重采 access/license）；`sensetime:sensenova-6.8-flash-lite` 定价待官方付费档上线；`bytedance` 4 条因文档页 JS 渲染只能定 T1；**arenaofbias / galbands 与库内 LMArena Elo 的能力偏差分析未做**（可另起一轮）。
 
+## [D65] - 2026-12-27
+
+**用户触发的新模型巡检（增量采集）**：主库 **1065 → 1072（+7）**；门禁 **ERROR 0 / WARN 0**；`r1=0 / r2=0`；Arena 镜像刷新到 **2026-12-17** 快照并补 **341 条 arena_elo / 117 条记录**。详见 `docs/D65_REPORT.md`。
+
+### Added
+
+- **Claude Opus 5.6**（2026-12-21，1M ctx / 128K 输出；$4 / $20，cached $0.20，cache_write $5，batch $2/$10；闭源 API；官方自报 FrontierCode 2.0 Main 57.6% / TB 4.1 73.0% / TB-Science 0.1 79.3% / AA II v5.1 65）。
+- **Claude Sonnet 5.6**（2026-12-21，1M ctx / 128K 输出；$2 / $10，cached $0.10，cache_write $2.50，batch $1/$5；官方自报 52.1% / 67.9% / 74.9% / AA II v5.1 59；官方定为 claude.ai Free plan 新默认模型）。
+- **Gemini Helium**（2026-12-18，1,048,576 ctx；$1.50 / $7.50，cached $0.075，batch $0.75/$3.75；**官方 Standard 档 Free Tier 三栏均 Free of charge ⇒ free_tier.available=true**；**Arena 2026-12-17 三榜 elo text 1496 / coding 1549 / math 1504**；官方自报 AutomationBench 1.5 52.0%、AA II v5.1 xhigh 55、HLE-Diamond 64.7%）。
+- **Kimi K3.2 Flash**（2026-12-22，1,048,576 ctx；**官方仅人民币刊例价 ¥2 / ¥8、cached ¥0.04 / 缓存写 ¥2(5min)/¥4(1h)，本轮无可核实汇率 ⇒ 六价键按执行细则 #10 全 null + currency null，原始价留 pricing.notes**；官方自报 APEX-Agents 76.2 / GPQA-Diamond 93.2 / MMMU-Pro 83.9 / OSWorld V2.1 82.1）。
+- **INTELLECT-4**（2026-12-18，**284B 总 / 13B 激活 MoE**，1M ctx；Apache-2.0；$0.10 / $0.40；官方称以 DeepSeek-V4-Flash 基座全流程后训练、原生递归语言模型 RLM）。
+- **GPT-6.2 Cyber**（2026-12-21，1,050,000 ctx；$40 / $200；**准入受限：Daybreak select customers，含 Amazon Bedrock**；官方自报 ExploitBench Plus ACE 82.7%）。
+- **Tencent Hy4.1 Flash**（**官方确无发布日 ⇒ release_date=null + notes**；12B 激活、1,048,576 ctx、65,536 输出；开放权重 `tencent/Hy4.1-flash`；$0.035 / $0.1405、cached $0.0015；**全规格为镜像口径 T1/T2，official 页本轮读不到**）。
+- 批次 `b360w1` 已登记（362 → 363），`submitted_files` 7 个。
+
+### Changed
+
+- `model_data_v2.jsonl` **341 条记录**补入 Arena Elo 2026-12-17 快照（`scripts/d60_import_arena_elo.py --snapshot 2026-12-17`，text 431 / coding 425 / math 414，总票 13,505,968）。
+- `moonshot:kimi-k3.2-flash:base` 的 release_date 由 null 补为 **2026-12-22**（官方 Kimi 官网研究页条目日期，T0）；其 `OSWorld V2.1` 基准名改用库内既有写法，消除 `r2` 大小写漂移簇。
+
+### 已知源不可达（留待下轮）
+
+- **Artificial Analysis**：`curl` HTTP 000 / `Recv failure: Connection was reset`（retry 4 次 + HTTP/1.1 + IPv4 全失败）⇒ **7 条新记录 `independent` 数组暂空**，下轮重采。
+- **huggingface.co**：`schannel: failed to receive handshake` ⇒ HF 类来源改走 ModelScope 镜像。
+- `platform.openai.com/docs/pricing` 403、`hy.tencent.ai` 200 但仅 6,893 B 前端 SPA 壳（既有「腾讯混元 SPA 假信号」惯例）。
+
 ## [D64] - 2026-12-17
 
 **D63 遗留 4 项拍板落地（合改 + 删 + 扩 + 补）**：主库 **1068 → 1065（删 4，增 1）**；门禁 **ERROR 0 / WARN 0**，硬错 `o1=9 / c4=2` 持平。详见 `docs/D64_REPORT.md`。
